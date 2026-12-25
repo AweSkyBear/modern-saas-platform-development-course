@@ -1,0 +1,16 @@
+{
+  "name": "lab-09-observability",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lab 09: request context, structured logs, RED metrics and burn rates",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": { "@hono/node-server": "^2.1.11", "hono": "^4.13.21" },
+  "devDependencies": { "@types/node": "^26.6.6", "typescript": "^7.0.2" }
+}

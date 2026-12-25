@@ -1,0 +1,16 @@
+{
+  "name": "lab-11-capstone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Capstone: Beacon, a small multi-tenant status-page SaaS",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": { "@electric-sql/pglite": "^0.6.4", "@hono/node-server": "^2.1.11", "hono": "^4.13.21", "zod": "^4.6.7" },
+  "devDependencies": { "@types/node": "^26.6.6", "typescript": "^7.0.2" }
+}

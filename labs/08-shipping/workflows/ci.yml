@@ -1,0 +1,46 @@
+# Copy to .github/workflows/ in your own project. A template: it is not run by this course.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Migration safety gate
+        run: npm run check
+      - run: npm audit --audit-level=high
+
+  image:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      # Build once, tag with the commit, and promote that same image through every environment.
+      - run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${{ github.sha }}
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+
+  production:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: production # add required reviewers in the repository settings
+    steps:
+      - run: echo "1. migrate (expand only)  2. deploy the image  3. smoke test  4. watch the error rate"

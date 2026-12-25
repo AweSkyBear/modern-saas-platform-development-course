@@ -1,0 +1,16 @@
+{
+  "name": "Modern SaaS Platform course",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [3000, 5173],
+  "portsAttributes": {
+    "3000": { "label": "Lab API" },
+    "5173": { "label": "Course site (npm run docs:dev)" }
+  },
+  "postCreateCommand": "npm install",
+  "customizations": { "vscode": { "extensions": ["humao.rest-client", "vue.volar"] } }
+}

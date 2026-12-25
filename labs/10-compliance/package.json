@@ -1,0 +1,16 @@
+{
+  "name": "lab-10-compliance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lab 10: an append-only, tamper-evident audit log",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": { "@electric-sql/pglite": "^0.6.4", "@hono/node-server": "^2.1.11", "hono": "^4.13.21" },
+  "devDependencies": { "@types/node": "^26.6.6", "typescript": "^7.0.2" }
+}

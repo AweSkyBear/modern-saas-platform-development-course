@@ -1,0 +1,19 @@
+{
+  "name": "lab-08-shipping",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lab 08: a migration safety gate and percentage rollouts",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node src/cli.ts migrations",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

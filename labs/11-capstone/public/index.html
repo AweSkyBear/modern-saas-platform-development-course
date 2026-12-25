@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beacon</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Beacon</h1>
+      <p id="message" role="status"></p>
+
+      <form id="login" hidden>
+        <h2>Sign in</h2>
+        <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+        <button>Send me a link</button>
+        <p class="hint">The link is printed in the terminal where the server runs.</p>
+      </form>
+
+      <form id="new-org" hidden>
+        <h2>Create an organization</h2>
+        <label>Name <input name="name" required maxlength="60" /></label>
+        <label>URL <input name="slug" required pattern="[a-z0-9][a-z0-9\-]{1,30}[a-z0-9]" placeholder="acme" /></label>
+        <button>Create</button>
+      </form>
+
+      <section id="dashboard" hidden>
+        <h2 id="org-name"></h2>
+        <p><span id="plan"></span> · <a id="status-link" target="_blank" rel="noopener">Public status page</a></p>
+        <ul id="monitors"></ul>
+        <form id="new-monitor">
+          <label>Name <input name="name" required maxlength="60" /></label>
+          <label>URL <input name="url" type="url" required placeholder="https://acme.example" /></label>
+          <button>Add monitor</button>
+        </form>
+        <p>
+          <button id="checkout" type="button">Switch plan (demo checkout)</button>
+          <button id="logout" type="button">Sign out</button>
+        </p>
+        <h3>Audit log</h3>
+        <ol id="audit"></ol>
+      </section>
+    </main>
+  </body>
+</html>

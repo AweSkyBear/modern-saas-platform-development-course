@@ -1,0 +1,32 @@
+:root {
+  --vp-c-brand-1: #4f46e5;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #818cf8;
+  --vp-c-brand-soft: rgba(99, 102, 241, 0.12);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #4f46e5 20%, #06b6d4);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #6366f1 50%, #06b6d4 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+.dark {
+  --vp-c-brand-1: #a5b4fc;
+  --vp-c-brand-2: #818cf8;
+  --vp-c-brand-3: #6366f1;
+  --vp-c-brand-soft: rgba(129, 140, 248, 0.16);
+}
+
+/* "Frontend bridge" callout: ::: tip 🌉 Frontend bridge */
+.custom-block.bridge {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+}
+
+/* Key takeaways list */
+.takeaways + ul li::marker {
+  content: '✔  ';
+  color: var(--vp-c-success-1);
+}
+
+.vp-doc table {
+  font-size: 14px;
+}
